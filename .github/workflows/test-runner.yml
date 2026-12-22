@@ -1,0 +1,35 @@
+
+name: Build on Push
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display runner information
+        run: |
+          echo "Running on instance-ci"
+          hostname
+          whoami
+          pwd
+
+      - name: Build application
+        run: |
+          echo "Starting application build..."
+
+          # Add your build commands here
+
+      - name: Build completed
+        run: echo "Build completed successfully!"
